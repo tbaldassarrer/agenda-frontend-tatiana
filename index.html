@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <title>Agenda Médica</title>
+
+    <!-- BOOTSTRAP 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet" />
+
+    <!-- CSS propio -->
+    <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body class="bg-light">
+
+    <div class="container my-4">
+        <div class="card shadow-sm agenda-card">
+            <div class="card-body">
+
+                <!-- Título + botón nueva cita -->
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h3 class="mb-0">Agenda Médica</h3>
+                    <button type="button"
+                            class="btn btn-primary btn-sm"
+                            data-bs-toggle="modal"
+                            data-bs-target="#modalNuevaCita">
+                        + Nueva cita
+                    </button>
+                </div>
+
+                <!-- Título interno -->
+                <div class="mb-3">
+                    <h5 class="mb-0">Agenda</h5>
+                </div>
+
+                <!-- TABLA -->
+                <div class="table-responsive mb-3">
+                    <table class="table table-sm table-hover align-middle" id="tablaAgenda">
+                        <thead class="table-light">
+                            <tr>
+                                <th style="width: 40px;">P</th>
+                                <th style="width: 40px;">E</th>
+                                <th>Fecha</th>
+                                <th>Hora</th>
+                                <th>Código</th>
+                                <th>Paciente</th>
+                                <th>Observaciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablaCitas">
+                            <!-- Filas generadas por app.js -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Controles inferiores: filtros + leyenda -->
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+
+                    <!-- Selects de médico y pendientes -->
+                    <div class="d-flex flex-wrap gap-3">
+                        <div>
+                            <label for="filtroMedico" class="form-label mb-1">Médico</label>
+                            <select id="filtroMedico"
+                                    class="form-select form-select-sm"
+                                    style="min-width: 150px;">
+                                <option value="todos">Todos</option>
+                                <option value="verde">Médico VERDE</option>
+                                <option value="azul">Médico AZUL</option>
+                                <option value="rojo">Médico ROJO</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="filtroPendientes" class="form-label mb-1">Estado</label>
+                            <select id="filtroPendientes"
+                                    class="form-select form-select-sm"
+                                    style="min-width: 170px;">
+                                <option value="todos">Todas las citas</option>
+                                <option value="pendientes">Solo pendientes (P marcada)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Leyenda de colores -->
+                    <div class="d-flex flex-wrap align-items-center gap-3">
+                        <span class="small me-1">Agenda por colores:</span>
+
+                        <div class="legend-item">
+                            <span class="legend-color legend-verde"></span>
+                            <span class="small">Médico VERDE</span>
+                        </div>
+
+                        <div class="legend-item">
+                            <span class="legend-color legend-azul"></span>
+                            <span class="small">Médico AZUL</span>
+                        </div>
+
+                        <div class="legend-item">
+                            <span class="legend-color legend-rojo"></span>
+                            <span class="small">Médico ROJO</span>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal DETALLE de cita (EDITABLE) -->
+    <div class="modal fade" id="detalleCitaModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content rounded-4">
+                <div class="modal-header">
+                    <h5 class="modal-title">Detalle de la cita</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+
+                <div class="modal-body">
+                    <!-- id oculto -->
+                    <input type="hidden" id="modalIdCita" />
+
+                    <div class="mb-2">
+                        <strong>Código:</strong>
+                        <span id="modalCodigo"></span>
+                    </div>
+
+                    <div class="mb-2">
+                        <strong>Paciente:</strong>
+                        <span id="modalPaciente"></span>
+                    </div>
+
+                    <div class="row g-3 mb-2">
+                        <div class="col-md-6">
+                            <label for="modalFecha" class="form-label mb-1">Fecha</label>
+                            <input type="date" id="modalFecha" class="form-control form-control-sm" />
+                        </div>
+                        <div class="col-md-6">
+                            <label for="modalHora" class="form-label mb-1">Hora</label>
+                            <input type="time" id="modalHora" class="form-control form-control-sm" />
+                        </div>
+                    </div>
+
+                    <div class="mb-2">
+                        <strong>Médico:</strong>
+                        <span id="modalMedico"></span>
+                    </div>
+
+                    <div class="mb-2">
+                        <label for="modalObservaciones" class="form-label mb-1">Observaciones</label>
+                        <textarea id="modalObservaciones"
+                                  class="form-control form-control-sm"
+                                  rows="3"></textarea>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">
+                        Cerrar
+                    </button>
+                    <button type="button" class="btn btn-primary btn-sm" id="btnGuardarCambiosCita">
+                        Guardar cambios
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Modal NUEVA CITA -->
+    <div class="modal fade" id="modalNuevaCita" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content rounded-4">
+                <div class="modal-header">
+                    <h5 class="modal-title">Nueva cita</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+
+                <form id="formNuevaCita">
+                    <div class="modal-body">
+                        <div class="row g-3">
+
+                            <div class="col-md-4">
+                                <label for="fechaNueva" class="form-label">Fecha</label>
+                                <input type="date" id="fechaNueva" class="form-control form-control-sm" required />
+                            </div>
+
+                            <div class="col-md-4">
+                                <label for="horaNueva" class="form-label">Hora</label>
+                                <input type="time" id="horaNueva" class="form-control form-control-sm" required />
+                            </div>
+
+                            <div class="col-md-4">
+                                <label for="codigoNuevo" class="form-label">Código</label>
+                                <input type="number" id="codigoNuevo" class="form-control form-control-sm" required />
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="pacienteNuevo" class="form-label">Paciente</label>
+                                <input type="text" id="pacienteNuevo" class="form-control form-control-sm" required />
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="medicoNuevo" class="form-label">Médico</label>
+                                <select id="medicoNuevo" class="form-select form-select-sm" required>
+                                    <option value="">Selecciona...</option>
+                                    <option value="verde">Médico VERDE</option>
+                                    <option value="azul">Médico AZUL</option>
+                                    <option value="rojo">Médico ROJO</option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="estadoNuevo" class="form-label">Estado</label>
+                                <select id="estadoNuevo" class="form-select form-select-sm">
+                                    <option value="Pendiente">Pendiente</option>
+                                    <option value="Confirmada">Confirmada</option>
+                                    <option value="Anulada">Anulada</option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-6 d-flex align-items-end">
+                                <div class="form-check">
+                                    <input class="form-check-input"
+                                           type="checkbox"
+                                           id="pendienteNueva"
+                                           checked />
+                                    <label class="form-check-label" for="pendienteNueva">
+                                        Marcar como pendiente (P)
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="col-12">
+                                <label for="observacionesNueva" class="form-label">Observaciones</label>
+                                <textarea id="observacionesNueva"
+                                          class="form-control form-control-sm"
+                                          rows="3"></textarea>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">
+                            Cancelar
+                        </button>
+                        <button type="submit" class="btn btn-primary btn-sm">
+                            Guardar cita
+                        </button>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- JQUERY -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <!-- BOOTSTRAP JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- JS propio -->
+    <script src="js/app.js"></script>
+
+</body>
+</html>

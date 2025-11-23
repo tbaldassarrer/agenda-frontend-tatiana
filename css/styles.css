@@ -1,0 +1,93 @@
+/* Fondo general y tipografía */
+body {
+    background-color: #f5f7fb;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+/* Tarjeta principal de la agenda */
+.agenda-card {
+    border-radius: 1rem;
+    border: 1px solid #f0d3e5;
+}
+
+    .agenda-card .card-body {
+        padding: 1.5rem;
+    }
+
+/* Botón principal tipo "profe" (rosita) */
+.btn-primary {
+    background-color: #ff66a3;
+    border-color: #ff66a3;
+}
+
+    .btn-primary:hover {
+        background-color: #ff4f93;
+        border-color: #ff4f93;
+    }
+
+/* Tamaño de fuente de las filas de la tabla */
+#tablaAgenda tbody tr {
+    font-size: 13px;
+}
+
+/* Médicos por colores: pintamos las celdas con un tono suave */
+.medico-verde td {
+    background-color: #e5ffe5;
+}
+
+.medico-azul td {
+    background-color: #e5f2ff;
+}
+
+.medico-rojo td {
+    background-color: #ffe5e5;
+}
+
+/* Columnas P y E centradas */
+.col-pendiente,
+.col-e {
+    text-align: center;
+}
+
+/* Leyenda de colores */
+.legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.legend-color {
+    display: inline-block;
+    width: 18px;
+    height: 12px;
+    border-radius: 3px;
+    border: 1px solid #ccc;
+}
+
+.legend-verde {
+    background-color: #e5ffe5;
+}
+
+.legend-azul {
+    background-color: #e5f2ff;
+}
+
+.legend-rojo {
+    background-color: #ffe5e5;
+}
+
+/* Tabla un poco más compacta */
+.table > :not(caption) > * > * {
+    padding: 0.35rem 0.6rem;
+}
+
+/* Modal redondeado y limpio */
+.modal-content {
+    border-radius: 1rem;
+}
+
+/* Inputs pequeñitos tipo aplicación de escritorio */
+.form-control-sm,
+.form-select-sm {
+    font-size: 0.85rem;
+}
